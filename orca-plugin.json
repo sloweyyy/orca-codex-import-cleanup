@@ -1,0 +1,60 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "codex-import-cleanup",
+  "name": "Codex import cleanup",
+  "version": "0.1.0",
+  "description": "When Orca removes a worktree, archive the Codex chats that Codex desktop imported from it and remove its Codex project entry. Runs after the removal and never blocks it.",
+  "author": { "name": "Slowey" },
+  "license": "MIT",
+  "repository": "https://github.com/sloweyyy/orca-codex-import-cleanup",
+  "engines": { "orca": ">=1.4.259" },
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "events": [{ "on": "workspace.removed" }, { "on": "workspace.created" }],
+    "commands": [
+      { "id": "dryRun", "title": "Codex import cleanup: dry run" },
+      { "id": "cleanNow", "title": "Codex import cleanup: clean removed worktrees now" },
+      { "id": "openLog", "title": "Codex import cleanup: open log" }
+    ],
+    "statusBarItems": [
+      {
+        "id": "status",
+        "icon": "check",
+        "tooltip": "Codex import cleanup: waiting for the first run",
+        "command": "openLog"
+      }
+    ],
+    "settings": [
+      {
+        "key": "workspacesRoot",
+        "title": "Orca workspaces folder",
+        "description": "The folder where Orca creates worktrees, as <folder>/<repo>/<worktree>. Only paths in this layout are ever cleaned. ~ means your home folder.",
+        "type": "string",
+        "default": "~/orca/workspaces",
+        "maxLength": 1024
+      },
+      {
+        "key": "dryRun",
+        "title": "Dry run only",
+        "description": "Plan and log what would change, but change nothing in Codex. Applies to removals, the timer and the clean-now command.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "editCodexSidebar",
+        "title": "Also clean the Codex desktop sidebar (advanced)",
+        "description": "Off by default. WARNING: Codex has no API for the desktop sidebar's project list, so this edits Codex desktop's undocumented settings file ~/.codex/.codex-global-state.sqlite directly. It runs only while Codex desktop is closed, makes a backup first (never deleted) and rolls back if any check fails. A future Codex update may change this file; leave it off unless you accept that risk.",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  }
+}
