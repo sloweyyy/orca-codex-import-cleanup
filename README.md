@@ -1,5 +1,9 @@
 # Codex import cleanup
 
+**Remove a worktree in Orca. Its imported Codex chats tidy up on their own.**
+
+![A project list full of leftover worktree projects becomes a clean list of three projects](assets/cover.png)
+
 An Orca plugin that tidies Codex after Orca removes a worktree.
 
 ## The problem
@@ -8,6 +12,8 @@ Codex desktop (in the ChatGPT app) imports your Claude Code sessions from `~/.cl
 It also makes one Codex project for each folder those sessions ran in.
 Orca creates a temporary worktree for each task and removes it when you are done.
 The imported chats and the project for that worktree stay in Codex forever.
+
+![Before: many leftover worktree projects and chats. After: three projects, and the leftover chats archived](assets/screenshots/01-before-after.png)
 
 ## What it does
 
@@ -26,6 +32,8 @@ and catches chats Codex imported after the cleanup.
 All Codex changes go through Codex's own app-server API (`codex app-server`), the same way the Codex apps talk to it.
 The plugin starts its own private app-server with `CODEX_HOME=~/.codex`.
 
+![How it works: Orca removes a worktree, the plugin checks it is gone, archives the imported chats and removes the Codex project](assets/screenshots/02-how-it-works.png)
+
 ## What it does not do
 
 - It never deletes a chat. It only archives.
@@ -35,6 +43,8 @@ The plugin starts its own private app-server with `CODEX_HOME=~/.codex`.
 - It does not edit the Codex desktop sidebar unless you turn that on (see below).
 
 ## Safety rules
+
+![The checks a removed worktree must pass, and a sample dry-run summary](assets/screenshots/03-safety.png)
 
 A worktree is cleaned only when all of these are true:
 
@@ -179,6 +189,9 @@ Orca's worker runs a newer Node.
 orca plugin validate . --json
 orca plugin test . --json
 ```
+
+The images in `assets/` are made from the HTML files in `assets/src/`. To change one, edit its HTML,
+then run `node scripts/render-assets.mjs` (needs Google Chrome). It prints each image's size and fails if one breaks Orca's limits.
 
 `orca plugin test` runs every file in `test/`. The tests use fake Codex and Orca objects,
 temporary Git repos and temporary SQLite files. They never touch your real Codex data.

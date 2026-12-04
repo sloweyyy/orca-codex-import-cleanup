@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>03 safety</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  h1 { font-size: 68px; }
+  .stage { display: flex; gap: 56px; margin-top: 64px; }
+  .left { width: 730px; }
+  .label { font-size: 19px; color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+  .item { display: flex; align-items: center; gap: 20px; height: 64px; font-size: 33px; }
+  .item svg { width: 38px; height: 38px; flex: none; }
+  .sep { height: 1px; background: var(--border); margin: 26px 0 22px; }
+  .box { width: 654px; align-self: flex-start; overflow: hidden; }
+  .box .panel-head { text-transform: none; letter-spacing: 0; font-size: 22px; color: var(--text); }
+  pre { font-family: var(--mono); font-size: 21px; line-height: 1.8; padding: 22px 26px 26px; color: var(--muted); white-space: pre; }
+  pre .p { color: var(--text); }
+  pre .g { color: var(--green); }
+  pre .a { color: var(--amber); }
+  pre .f { color: var(--faint); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(61,220,151,0.14)"/><path d="M7 12.4l3.3 3.3L17 9" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="#3ddc97" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 12.2l2.3 2.3 4.3-4.4" fill="none" stroke="#3ddc97" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z" fill="rgba(229,165,75,0.14)" stroke="#e5a54b" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 10v4.2M12 17.2v.1" stroke="#e5a54b" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<h1>Checked before anything changes</h1>
+
+<div class="stage">
+  <div class="left">
+    <div class="label">A removed worktree must pass every check</div>
+    <div class="item"><svg><use href="#ok"/></svg>Orca no longer lists it</div>
+    <div class="item"><svg><use href="#ok"/></svg>git no longer lists it</div>
+    <div class="item"><svg><use href="#ok"/></svg>Folder gone, parent disk present</div>
+    <div class="item"><svg><use href="#ok"/></svg>This computer only</div>
+    <div class="item"><svg><use href="#ok"/></svg>Orca made it</div>
+    <div class="sep"></div>
+    <div class="item"><svg><use href="#shield"/></svg>Never deletes a chat</div>
+    <div class="item"><svg><use href="#shield"/></svg>Never touches your own Codex chats</div>
+    <div class="item"><svg><use href="#warn"/></svg>Sidebar edit is off by default</div>
+  </div>
+
+  <div class="panel box">
+    <div class="panel-head"><span>Dry run: nothing changed</span><span class="tag green">plan only</span></div>
+<pre><span class="p">~/orca/workspaces/my-app/feat-login-form</span>
+  <span class="g">archive</span> 2 imported chats
+  <span class="g">remove</span>  project feat-login-form
+
+<span class="p">~/orca/workspaces/my-app/fix-flaky-test</span>
+  <span class="g">archive</span> 1 imported chat
+  <span class="g">remove</span>  project fix-flaky-test
+
+<span class="p">~/orca/workspaces/website/feat-dark-mode</span>
+  <span class="a">skip</span>    Orca still lists it
+
+<span class="f">2 worktrees ready, 1 skipped</span></pre>
+  </div>
+</div>
+</body>
+</html>

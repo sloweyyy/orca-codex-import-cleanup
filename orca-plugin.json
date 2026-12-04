@@ -3,11 +3,33 @@
   "execution": "trusted-worker",
   "id": "codex-import-cleanup",
   "name": "Codex import cleanup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "When Orca removes a worktree, archive the Codex chats that Codex desktop imported from it and remove its Codex project entry. Runs after the removal and never blocks it.",
   "author": { "name": "Slowey" },
   "license": "MIT",
   "repository": "https://github.com/sloweyyy/orca-codex-import-cleanup",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "A project list full of greyed-out leftover worktree projects becomes a clean list of three projects."
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshots/01-before-after.png",
+      "alt": "Before: many leftover worktree projects and chats. After: three projects remain and the leftover chats are archived, ready to restore.",
+      "caption": "Before and after"
+    },
+    {
+      "path": "assets/screenshots/02-how-it-works.png",
+      "alt": "Four steps: Orca removes a worktree, the plugin checks it is gone, archives its imported chats, and removes its Codex project.",
+      "caption": "How it works"
+    },
+    {
+      "path": "assets/screenshots/03-safety.png",
+      "alt": "The checks a removed worktree must pass, what the plugin never does, and a sample dry-run summary.",
+      "caption": "Checked before anything changes"
+    }
+  ],
   "engines": { "orca": ">=1.4.259" },
   "pluginApi": 1,
   "main": "src/worker.mjs",

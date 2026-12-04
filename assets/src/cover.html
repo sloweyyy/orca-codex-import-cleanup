@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>cover</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .stage { display: flex; align-items: center; gap: 40px; margin-top: 44px; }
+  h1 { font-size: 80px; }
+  .stage .panel { width: 634px; height: 600px; display: flex; flex-direction: column; }
+  .rows { padding: 8px 0; flex: 1; }
+  .row .note { font-size: 17px; color: var(--faint); }
+  .foot { padding: 18px 26px; border-top: 1px solid var(--border); font-size: 20px; display: flex; align-items: center; gap: 12px; }
+  .label { font-size: 18px; color: var(--faint); margin-bottom: 14px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+  .col { display: flex; flex-direction: column; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<h1>Codex import cleanup</h1>
+<p class="tagline">Remove a worktree in Orca. Its imported Codex chats tidy up on their own.</p>
+
+<div class="stage">
+  <div class="col">
+    <div class="label">Before</div>
+    <div class="panel">
+      <div class="panel-head"><span>Projects</span><span>10</span></div>
+      <div class="rows">
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">my-app</span><span class="count">5 chats</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">feat-login-form</span><span class="note">folder gone</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">fix-flaky-test</span><span class="note">folder gone</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">website</span><span class="count">3 chats</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">chore-bump-deps</span><span class="note">folder gone</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">feat-dark-mode</span><span class="note">folder gone</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">fix-null-check</span><span class="note">folder gone</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">api-server</span><span class="count">8 chats</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">feat-search-bar</span><span class="note">folder gone</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">fix-typo-in-docs</span><span class="note">folder gone</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow" style="margin-top: 32px">
+    <svg width="44" height="44" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="col">
+    <div class="label">After</div>
+    <div class="panel">
+      <div class="panel-head"><span>Projects</span><span>3</span></div>
+      <div class="rows">
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">my-app</span><span class="count">5 chats</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">website</span><span class="count">3 chats</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">api-server</span><span class="count">8 chats</span></div>
+      </div>
+      <div class="foot green"><svg width="26" height="26"><use href="#check"/></svg>7 leftover projects removed, their chats archived</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

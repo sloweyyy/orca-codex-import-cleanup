@@ -17,7 +17,7 @@ export const ALL_SOURCE_KINDS = [
 ]
 export const CALL_TIMEOUT_MS = 120_000
 const MAX_PAGES = 10_000
-const PLUGIN_VERSION = '0.1.0'
+const PLUGIN_VERSION = '0.1.1'
 
 // The ChatGPT.app bundled codex first, then `codex` on PATH (and common install folders).
 export function findCodexBinary({ pathEnv = process.env.PATH || '', exists = existsSync } = {}) {

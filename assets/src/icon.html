@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>icon</title>
+<style>
+  /* 512x512, transparent outside the rounded tile. */
+  html, body { margin: 0; padding: 0; width: 512px; height: 512px; overflow: hidden; background: transparent; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1e25"/>
+      <stop offset="1" stop-color="#0e1014"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.6" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <!-- Tile -->
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#tile)"/>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#dots)"/>
+  <rect x="9" y="9" width="494" height="494" rx="115" fill="none" stroke="#2c313b" stroke-width="2"/>
+  <!-- Trunk of the branch -->
+  <path d="M168 132 V380" stroke="#c4cad4" stroke-width="32" stroke-linecap="round" fill="none"/>
+  <!-- The branch that ends in a check -->
+  <path d="M168 326 C168 262 214 236 282 222" stroke="#c4cad4" stroke-width="32" stroke-linecap="round" fill="none"/>
+  <!-- Trunk nodes -->
+  <circle cx="168" cy="132" r="38" fill="#14171c" stroke="#c4cad4" stroke-width="26"/>
+  <circle cx="168" cy="380" r="38" fill="#14171c" stroke="#c4cad4" stroke-width="26"/>
+  <!-- End node: done -->
+  <circle cx="340" cy="206" r="86" fill="#3ddc97"/>
+  <path d="M296 208 L326 238 L384 176" stroke="#0b0c0e" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- A small sweep arc under the end node -->
+  <path d="M262 352 Q340 392 418 352" stroke="#3ddc97" stroke-opacity="0.55" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M290 404 Q340 428 390 404" stroke="#3ddc97" stroke-opacity="0.3" stroke-width="14" stroke-linecap="round" fill="none"/>
+</svg>
+</body>
+</html>

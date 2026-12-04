@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>01 before and after</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  h1 { font-size: 68px; }
+  .stage { display: flex; align-items: flex-start; gap: 40px; margin-top: 44px; }
+  .col { width: 650px; display: flex; flex-direction: column; }
+  .label { font-size: 27px; line-height: 1.35; height: 74px; margin-bottom: 18px; font-weight: 600; }
+  .label b { font-weight: 700; }
+  .panel { height: 640px; overflow: hidden; }
+  .rows { padding: 8px 0; }
+  .row { height: 48px; }
+  .row.chat { padding-left: 66px; font-size: 20px; height: 44px; }
+  .row.chat svg { width: 20px; height: 20px; flex: none; }
+  .row .note { font-size: 17px; color: var(--faint); }
+  .sub { display: flex; align-items: center; gap: 10px; padding: 14px 26px 8px; margin-top: 8px; border-top: 1px solid var(--border); font-size: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .mid { width: 60px; display: flex; justify-content: center; padding-top: 380px; }
+  .mid .arrow { width: 60px; height: 60px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3.5 5h17v4h-17zM5 9v10h14V9M10 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+
+<h1>Before and after</h1>
+
+<div class="stage">
+  <div class="col">
+    <div class="label"><b>Before:</b> every finished worktree leaves a project and chats behind</div>
+    <div class="panel">
+      <div class="panel-head"><span>Projects</span><span>8</span></div>
+      <div class="rows">
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">my-app</span><span class="count">5 chats</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">feat-login-form</span><span class="note">folder gone</span></div>
+        <div class="row chat gone"><svg><use href="#chat"/></svg><span class="name">Add login form validation</span></div>
+        <div class="row chat gone"><svg><use href="#chat"/></svg><span class="name">Fix the submit button state</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">fix-flaky-test</span><span class="note">folder gone</span></div>
+        <div class="row chat gone"><svg><use href="#chat"/></svg><span class="name">Retry the slow upload test</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">chore-bump-deps</span><span class="note">folder gone</span></div>
+        <div class="row chat gone"><svg><use href="#chat"/></svg><span class="name">Update dependencies</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">feat-dark-mode</span><span class="note">folder gone</span></div>
+        <div class="row gone"><svg class="folder"><use href="#folder"/></svg><span class="name">fix-null-check</span><span class="note">folder gone</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">website</span><span class="count">3 chats</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">api-server</span><span class="count">8 chats</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mid"><div class="arrow">
+    <svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div></div>
+
+  <div class="col">
+    <div class="label"><b class="green">After:</b> chats archived (restorable), project removed</div>
+    <div class="panel">
+      <div class="panel-head"><span>Projects</span><span>3</span></div>
+      <div class="rows">
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">my-app</span><span class="count">5 chats</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">website</span><span class="count">3 chats</span></div>
+        <div class="row"><svg class="folder muted"><use href="#folder"/></svg><span class="name">api-server</span><span class="count">8 chats</span></div>
+      </div>
+      <div class="sub green"><svg width="22" height="22"><use href="#box"/></svg>Archived<span class="tag green" style="margin-left:auto">restore any time</span></div>
+      <div class="rows">
+        <div class="row chat muted"><svg><use href="#chat"/></svg><span class="name">Add login form validation</span></div>
+        <div class="row chat muted"><svg><use href="#chat"/></svg><span class="name">Fix the submit button state</span></div>
+        <div class="row chat muted"><svg><use href="#chat"/></svg><span class="name">Retry the slow upload test</span></div>
+        <div class="row chat muted"><svg><use href="#chat"/></svg><span class="name">Update dependencies</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

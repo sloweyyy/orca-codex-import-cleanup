@@ -1,0 +1,150 @@
+/* Shared look for the plugin's images. No web fonts, no network. */
+:root {
+  --bg: #0d0e11;
+  --panel: #17191e;
+  --panel-2: #1c1f25;
+  --border: #262a33;
+  --text: #eceef2;
+  --muted: #9aa1ad;
+  --faint: #5d6470;
+  --green: #3ddc97;
+  --green-dim: rgba(61, 220, 151, 0.14);
+  --amber: #e5a54b;
+  --amber-dim: rgba(229, 165, 75, 0.14);
+  --font: -apple-system, 'SF Pro Display', 'SF Pro Text', BlinkMacSystemFont, Inter, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1600px;
+  height: 1000px;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1.2px, transparent 1.4px);
+  background-size: 28px 28px;
+  padding: 72px 80px;
+}
+
+h1 {
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.tagline {
+  margin-top: 18px;
+  font-size: 30px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--border);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 26px;
+  height: 50px;
+  font-size: 22px;
+}
+
+.row .name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row .count {
+  font-size: 18px;
+  color: var(--faint);
+}
+
+.row.gone {
+  color: var(--faint);
+}
+
+.row.gone .name {
+  text-decoration: line-through;
+  text-decoration-color: rgba(93, 100, 112, 0.6);
+}
+
+.tag {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.tag.amber {
+  color: var(--amber);
+  background: var(--amber-dim);
+}
+
+.tag.green {
+  color: var(--green);
+  background: var(--green-dim);
+}
+
+.folder {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.arrow {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--green-dim);
+  border: 1px solid rgba(61, 220, 151, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.green {
+  color: var(--green);
+}
+
+.amber {
+  color: var(--amber);
+}
+
+.muted {
+  color: var(--muted);
+}
